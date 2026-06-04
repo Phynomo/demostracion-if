@@ -1,0 +1,22 @@
+<section class="home card">
+    <h1 class="title">Demostración de @If/*ngIf</h1>
+    <p class="text">
+        Anteriormente (antes de Angular 17): el operador *ngIf se utilizaba para mostrar u ocultar elementos del DOM
+        según una condición.
+        En Angular 17, se introdujo el operador @If, que es una nueva forma de manejar la visibilidad de los elementos
+        en el DOM. A diferencia de *ngIf, @If no elimina completamente el elemento del DOM cuando la condición es falsa,
+        sino que simplemente lo oculta utilizando CSS. Esto puede mejorar el rendimiento en algunos casos, ya que no
+        requiere la creación y destrucción constante de elementos en el DOM.
+        En el ejemplo proporcionado, se muestra cómo usar @If para mostrar u ocultar un párrafo de texto. Al hacer clic
+        en el botón, se alterna la visibilidad del párrafo sin eliminarlo del DOM, lo que permite una transición más
+        suave y eficiente.
+    </p>
+    <button class="button" (click)="toggleVisibility()">{{ esVisible ? 'Ocultar' : 'Mostrar' }}</button>
+    @if (esVisible) {
+        <img class="image image-jumpscare" src="https://i.ibb.co/27tBy3BX/gato-sorpresa.png" alt="Gato sorpresa" border="0">
+        <p class="text">¡Ahora me ves!</p>
+    }@else {
+        <img class="image" src="https://i.pinimg.com/564x/54/56/9f/54569f3623230370c35bb9334e77f283.jpg" alt="Gato oculto"/>
+        <p class="text">¡Ahora no me ves!</p>
+    }
+</section>
