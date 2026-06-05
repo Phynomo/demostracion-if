@@ -1,0 +1,325 @@
+<div class="pres">
+
+  <!-- Barra de progreso -->
+  <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="((currentSlide + 1) / totalSlides) * 100"></div>
+  </div>
+
+  <!-- Puntos de navegación lateral -->
+  <nav class="dots">
+    <button class="dot" [class.active]="currentSlide === 0" (click)="goTo(0)" title="Portada"></button>
+    <button class="dot" [class.active]="currentSlide === 1" (click)="goTo(1)" title="¿Qué es?"></button>
+    <button class="dot" [class.active]="currentSlide === 2" (click)="goTo(2)" title="¿Para qué?"></button>
+    <button class="dot" [class.active]="currentSlide === 3" (click)="goTo(3)" title="Sintaxis"></button>
+    <button class="dot" [class.active]="currentSlide === 4" (click)="goTo(4)" title="Ventajas"></button>
+    <button class="dot" [class.active]="currentSlide === 5" (click)="goTo(5)" title="Desventajas"></button>
+    <button class="dot" [class.active]="currentSlide === 6" (click)="goTo(6)" title="Demo"></button>
+    <button class="dot" [class.active]="currentSlide === 7" (click)="goTo(7)" title="Fuentes"></button>
+  </nav>
+
+  <!-- Contenedor de slides -->
+  <div class="slide-wrap">
+
+    <!-- ── Slide 0: Portada ── -->
+    @if (currentSlide === 0) {
+      <div class="slide slide-cover">
+        <span class="badge">Angular 17+</span>
+        <h1 class="cover-title">&#64;if</h1>
+        <p class="cover-sub">Control de Flujo Condicional en Angular</p>
+        <div class="cover-divider"></div>
+        <p class="cover-group">Grupo (Pareja) N3 · CEUTEC 2026</p>
+      </div>
+    }
+
+    <!-- ── Slide 1: ¿Qué es? ── -->
+    @if (currentSlide === 1) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">01</span>
+          <h2>¿Qué es <code>&#64;if</code>?</h2>
+        </header>
+        <div class="slide-body two-col">
+          <div class="text-col col">
+            <p>Es la <strong>nueva sintaxis de control de flujo</strong> introducida en Angular 17 para el renderizado condicional de elementos en el DOM.</p>
+            <br>
+            <p>Evalúa una <strong>expresión booleana</strong> y:</p>
+            <ul>
+              <li><span class="chip green">Verdadera</span> → renderiza y añade el bloque al DOM</li>
+              <li><span class="chip red">Falsa</span> → elimina completamente el bloque del DOM</li>
+            </ul>
+            <br>
+            <p>Reemplaza al antiguo <code>*ngIf</code> de Angular 16 y anteriores, siendo ahora parte del motor de plantillas nativo.</p>
+          </div>
+          <div class="col">
+            <pre class="code">{{ codes.comparison }}</pre>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 2: ¿Para qué se usa? ── -->
+    @if (currentSlide === 2) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">02</span>
+          <h2>¿Para qué se usa?</h2>
+        </header>
+        <div class="slide-body">
+          <div class="use-cases">
+            <div class="use-case">
+              <span class="uc-icon">🔐</span>
+              <div>
+                <strong>Autenticación</strong>
+                <p>Mostrar contenido exclusivo para usuarios con sesión activa</p>
+              </div>
+            </div>
+            <div class="use-case">
+              <span class="uc-icon">⏳</span>
+              <div>
+                <strong>Estados de carga</strong>
+                <p>Alternar entre un skeleton/spinner y el contenido cuando los datos llegan</p>
+              </div>
+            </div>
+            <div class="use-case">
+              <span class="uc-icon">⚠️</span>
+              <div>
+                <strong>Validaciones de formularios</strong>
+                <p>Mostrar mensajes de error o éxito según el estado de cada campo</p>
+              </div>
+            </div>
+            <div class="use-case">
+              <span class="uc-icon">👤</span>
+              <div>
+                <strong>Roles y permisos</strong>
+                <p>Renderizar vistas distintas según el rol del usuario (admin, editor, usuario)</p>
+              </div>
+            </div>
+            <div class="use-case">
+              <span class="uc-icon">🔀</span>
+              <div>
+                <strong>Condicionales múltiples</strong>
+                <p>Manejar múltiples estados de la app con <code>&#64;else if</code> encadenados</p>
+              </div>
+            </div>
+            <div class="use-case">
+              <span class="uc-icon">🖱️</span>
+              <div>
+                <strong>Interacción del usuario</strong>
+                <p>Mostrar u ocultar paneles, modales, tooltips o elementos de UI dinámicamente</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 3: Sintaxis ── -->
+    @if (currentSlide === 3) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">03</span>
+          <h2>Sintaxis Completa</h2>
+        </header>
+        <div class="four-grid slide-body">
+          <div class="syntax-card">
+            <h4>Básico</h4>
+            <pre class="code sm">{{ codes.basic }}</pre>
+          </div>
+          <div class="syntax-card">
+            <h4>Con &#64;else</h4>
+            <pre class="code sm">{{ codes.withElse }}</pre>
+          </div>
+          <div class="syntax-card">
+            <h4>Con &#64;else if</h4>
+            <pre class="code sm">{{ codes.withElseIf }}</pre>
+          </div>
+          <div class="syntax-card">
+            <h4>Alias — type narrowing</h4>
+            <pre class="code sm">{{ codes.alias }}</pre>
+            <p class="tip">Evita verificaciones repetidas de nulabilidad</p>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 4: Ventajas ── -->
+    @if (currentSlide === 4) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">04</span>
+          <h2>Ventajas</h2>
+        </header>
+        <div class="slide-body">
+          <div class="pros-cons">
+            <div class="item pro">
+              <span class="icon-circle green">✓</span>
+              <div>
+                <strong>Sin imports extra</strong>
+                <p>No requiere importar <code>CommonModule</code> ni <code>NgIf</code> — funciona de forma nativa en el compilador</p>
+              </div>
+            </div>
+            <div class="item pro">
+              <span class="icon-circle green">✓</span>
+              <div>
+                <strong>Sintaxis más limpia y legible</strong>
+                <p>Estructura de bloque similar a lenguajes convencionales como JavaScript, Java o C#</p>
+              </div>
+            </div>
+            <div class="item pro">
+              <span class="icon-circle green">✓</span>
+              <div>
+                <strong>&#64;else y &#64;else if nativos</strong>
+                <p>Sin necesidad de <code>#elseTemplate</code> ni múltiples directivas separadas en el template</p>
+              </div>
+            </div>
+            <div class="item pro">
+              <span class="icon-circle green">✓</span>
+              <div>
+                <strong>Type narrowing mejorado</strong>
+                <p>La cláusula <code>as</code> elimina verificaciones repetidas de nulabilidad: <code>&#64;if (obj; as o)</code></p>
+              </div>
+            </div>
+            <div class="item pro">
+              <span class="icon-circle green">✓</span>
+              <div>
+                <strong>Motor compilado nativo</strong>
+                <p>El compilador de Angular lo optimiza directamente sin el overhead de una directiva estructural</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 5: Desventajas ── -->
+    @if (currentSlide === 5) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">05</span>
+          <h2>Desventajas</h2>
+        </header>
+        <div class="slide-body">
+          <div class="pros-cons">
+            <div class="item con">
+              <span class="icon-circle red">✗</span>
+              <div>
+                <strong>Requiere Angular 17 o superior</strong>
+                <p>Proyectos en versiones anteriores no pueden usarlo sin actualizar el framework completo</p>
+              </div>
+            </div>
+            <div class="item con">
+              <span class="icon-circle red">✗</span>
+              <div>
+                <strong>Migración costosa en proyectos legacy</strong>
+                <p>Existe <code>ng generate &#64;angular/core:control-flow</code>, pero la migración puede ser extensa en proyectos grandes</p>
+              </div>
+            </div>
+            <div class="item con">
+              <span class="icon-circle red">✗</span>
+              <div>
+                <strong>Curva de aprendizaje</strong>
+                <p>Equipos acostumbrados a <code>*ngIf</code> deben adaptarse a la nueva sintaxis de bloques del template</p>
+              </div>
+            </div>
+            <div class="item con">
+              <span class="icon-circle red">✗</span>
+              <div>
+                <strong>Deprecación de *ngIf</strong>
+                <p>Mezclar ambos enfoques en el mismo proyecto genera inconsistencia y confusión en el equipo de desarrollo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 6: Demo ── -->
+    @if (currentSlide === 6) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">06</span>
+          <h2>Demostración en Vivo</h2>
+        </header>
+        <div class="slide-body demo-layout">
+          <div class="demo-code-col">
+            <p class="label">Template (HTML)</p>
+            <pre class="code sm">{{ codes.demoTemplate }}</pre>
+            <p class="label" style="margin-top: 14px">Componente (TypeScript)</p>
+            <pre class="code sm">{{ codes.demoClass }}</pre>
+          </div>
+          <div class="demo-live-col">
+            <p class="label">Resultado en vivo</p>
+            <div class="demo-card">
+              <button class="demo-btn" (click)="toggleDemo()">
+                {{ demoVisible ? '🙈 Ocultar gato' : '👁️ Mostrar gato' }}
+              </button>
+              @if (demoVisible) {
+                <img class="demo-img jumpscare"
+                     src="https://i.ibb.co/27tBy3BX/gato-sorpresa.png"
+                     alt="Gato sorpresa">
+                <p class="demo-label">¡Ahora me ves!</p>
+              } @else {
+                <img class="demo-img"
+                     src="https://i.pinimg.com/564x/54/56/9f/54569f3623230370c35bb9334e77f283.jpg"
+                     alt="Gato oculto">
+                <p class="demo-label">¡Ahora no me ves!</p>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Slide 7: Fuentes ── -->
+    @if (currentSlide === 7) {
+      <div class="slide">
+        <header class="slide-header">
+          <span class="slide-num">07</span>
+          <h2>Fuentes Oficiales</h2>
+        </header>
+        <div class="slide-body">
+          <div class="sources">
+            <a class="source-card" href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">
+              <span class="src-icon">📖</span>
+              <div>
+                <strong>Control Flow — Angular Docs</strong>
+                <p>angular.dev/guide/templates/control-flow</p>
+              </div>
+            </a>
+            <a class="source-card" href="https://angular.dev/api/core/@if" target="_blank" rel="noopener">
+              <span class="src-icon">⚙️</span>
+              <div>
+                <strong>API Reference: &#64;if</strong>
+                <p>angular.dev/api/core/if</p>
+              </div>
+            </a>
+            <a class="source-card" href="https://blog.angular.io/meet-angulars-new-control-flow-a02c6eee7843" target="_blank" rel="noopener">
+              <span class="src-icon">📝</span>
+              <div>
+                <strong>Meet Angular's New Control Flow</strong>
+                <p>blog.angular.io</p>
+              </div>
+            </a>
+            <a class="source-card" href="https://angular.dev/guide/migrations/control-flow" target="_blank" rel="noopener">
+              <span class="src-icon">🔄</span>
+              <div>
+                <strong>Migración de *ngIf a &#64;if</strong>
+                <p>angular.dev/guide/migrations/control-flow</p>
+              </div>
+            </a>
+          </div>
+          <div class="thanks">¡Gracias por su atención!</div>
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <!-- Barra de navegación inferior -->
+  <footer class="nav-bar">
+    <button class="nav-btn" (click)="prev()" [disabled]="currentSlide === 0">‹</button>
+    <span class="counter">{{ currentSlide + 1 }} / {{ totalSlides }}</span>
+    <button class="nav-btn" (click)="next()" [disabled]="currentSlide === totalSlides - 1">›</button>
+  </footer>
+
+</div>
